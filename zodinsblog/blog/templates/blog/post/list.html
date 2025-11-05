@@ -31,4 +31,7 @@
         </div>
         {% endfor %}
     </div>
+    <div class="block">
+        {% include "frontend/pagination.html" with page=posts %}
+    </div>
 {% endblock %}

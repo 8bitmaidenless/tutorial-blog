@@ -125,3 +125,5 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 BULMA_ENV_PATH = BASE_DIR / '.bulma'
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

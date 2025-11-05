@@ -1,0 +1,55 @@
+{% extends "frontend/base.html" %}
+{% load bulma_utils %}
+
+{% block title %}Share this post{% endblock %}
+
+{% block banner %}
+    <h1 class="title">
+        {% if sent %}
+        <em>{{ post.title }}</em> shared!
+        {% else %}
+        Share <em>{{ post.title }}</em> via email
+        {% endif %}
+    </h1>
+{% endblock %}
+
+{% block content %}
+    <div class="columns is-desktop">
+        {% if sent %}
+        <div class="column is-two-thirds">
+            <div class="block">
+                <div class="message is-success is-medium">
+                    <div class="message-body">
+                        <div class="content indented">
+                            <p>
+                                An email containing a link to <em>{{ post.title }}</em> has been delivered to the inbox at
+                                <strong>{{ form.cleaned_data.to }}</strong> along with your personal comments. You may use the 
+                                <strong>button below</strong> to navigate back to the original post.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="buttons is-centered">
+                    <a class="button is-link is-medium" href="{{ post.get_absolute_url }}">Return to post</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="column is-half">
+            <div class="box">
+                <form method="post">
+                    {{ form|bulmaform }}
+                    {% csrf_token %}
+                    <div class="field">
+                        <div class="control">
+                            <input type="submit" class="button is-primary is-fullwidth" value="Share post" />
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}
