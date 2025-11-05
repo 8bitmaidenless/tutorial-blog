@@ -1,4 +1,5 @@
 {% extends "frontend/base.html" %}
+{% load blog_tags %}
 
 {% block title %}{{ post.title }}{% endblock %}
 
@@ -13,7 +14,7 @@
     <div class="block">
         <div class="box">
             <div class="content indented">
-                {{ post.body|linebreaks }}
+                {{ post.body|markdown }}
             </div>
         </div>
     </div>

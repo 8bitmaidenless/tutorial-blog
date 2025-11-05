@@ -1,4 +1,5 @@
 {% extends "frontend/base.html" %}
+{% load blog_tags %}
 
 {% block title %}Zodin's Blog{% endblock %}
 
@@ -34,7 +35,7 @@
                         {% resetcycle %}
                     </div>
                     <div class="content indented">
-                        {{ post.body|truncatewords:30|linebreaks }}
+                        {{ post.body|markdown|truncatewords_html:30 }}
                     </div>
                 </div>
             </div>
