@@ -22,4 +22,53 @@
             <a class="button is-link is-medium" href="{% url 'blog:post_share' post.id %}">Share this post</a>
         </div>
     </div>
+    <div class="block">
+        {% with comments.count as total_comments %}
+        <div class="content has-text-centered">
+            <h5 class="title is-5">
+                {{ total_comments }} Comment{{ total_comments|pluralize }}
+            </h5>
+        </div>
+        {% endwith %}
+        <hr />
+        <div class="columns is-desktop">
+            <div class="column is-two-thirds">
+                {% for comment in comments %}
+                <div class="block">
+                    <div class="card has-background-{% cycle 'primary-dark' 'link-dark' %} m-auto has-text-light">
+                        <div class="card-header">
+                            <p class="card-header-title">{{ comment.name }}</p>
+                            <p class="heading has-text-weight-light is-italic mt-2 mr-2">
+                                Posted {{ comment.created|timesince }} ago
+                            </p>
+                        </div>
+                        <div class="card-content">
+                            <div class="content indented">
+                                {{ comment.body|linebreaks }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="notification is-info">
+                    <button type="button" class="delete"></button>
+                    <div class="content indented">
+                        <p>
+                            There are not yet any comments to show for this post. If you wish to be the first, you may use the form at 
+                            the <strong>bottom</strong> of this page to add one.
+                        </p>
+                    </div>
+                </div>
+                {% endfor %}
+                {% resetcycle %}
+            </div>
+        </div>
+        <div class="columns is-desktop">
+            <div class="column is-half">
+                <div class="block">
+                    {% include "blog/post/includes/comment_form.html" %}
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

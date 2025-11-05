@@ -1,0 +1,46 @@
+{% extends "frontend/base.html" %}
+
+{% block title %}Add a comment{% endblock %}
+
+{% block banner %}
+    <h1 class="title">
+        {% if comment %}
+        Comment added!
+        {% else %}
+        Comment on <em>{{ post.title }}</em>
+        {% endif %}
+    </h1>
+{% endblock %}
+
+{% block content %}
+    <div class="columns is-desktop">
+        {% if comment %}
+        <div class="column is-two-thirds">
+            <div class="block">
+                <div class="message is-success is-medium">
+                    <div class="message-body">
+                        <div class="content indented">
+                            <p>
+                                Your comment has been successfully added.
+                                You may use the <strong>button below</strong> to
+                                navigate back to the original post.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="block">
+                <div class="buttons is-centered">
+                    <a class="button is-link is-medium" href="{{ post.get_absolute_url }}">Return to post</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="column is-half">
+            <div class="block">
+                {% include "blog/post/includes/comment_form.html" %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}
