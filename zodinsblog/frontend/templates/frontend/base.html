@@ -36,7 +36,20 @@
                             </a>
                         </div>
                         <div class="navbar-menu" id="nav-menu-main">
-                            <div class="navbar-start"></div>
+                            <div class="navbar-start">
+                                <div class="navbar-item">
+                                    <form action="{% url 'blog:post_search' %}" method="get">
+                                        <div class="field has-addons">
+                                            <p class="control">
+                                                <input type="text" class="input" placeholder="Search for posts..." name="query" />
+                                            </p>
+                                            <p class="control">
+                                                <input type="submit" class="button is-primary" value="Search" />
+                                            </p>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
                             <div class="navbar-end">
                                 <a class="navbar-item" href="{% url 'blog:post_list' %}">Home</a>
                                 <div class="navbar-item has-dropdown is-hoverable">
@@ -112,6 +125,13 @@
                         <div class="block">
                             {% block sidenav %}
                             {% endblock %}
+                        </div>
+                        <div class="block">
+                            <div class="buttons is-centered">
+                                <a class="button is-link is-medium is-outlined is-fullwidth" href="{% url 'blog:post_feed' %}">
+                                    Subscribe to the RSS feed
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
