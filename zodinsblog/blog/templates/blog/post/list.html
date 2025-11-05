@@ -1,0 +1,34 @@
+{% extends "frontend/base.html" %}
+
+{% block title %}Zodin's Blog{% endblock %}
+
+{% block banner %}
+    <h1 class="title">Zodin's Blog</h1>
+{% endblock %}
+
+{% block content %}
+    <div class="block">
+        {% for post in posts %}
+        <div class="block">
+            <div class="card">
+                <div class="card-header">
+                    <a href="{% url 'blog:post_detail' post.id %}">
+                        <p class="card-header-title">{{ post.title }}</p>
+                        <p class="heading has-text-weight-light is-italic mr-2 mt-2">
+                            Published {{ post.publish }} by <strong>@{{ post.author.username }}</strong>
+                        </p>
+                    </a>
+                </div>
+                <div class="card-content">
+                    <div class="tags is-right">
+                        <span class="tag is-light hs-text-weight-light is-italic">No tags</span>
+                    </div>
+                    <div class="content indented">
+                        {{ post.body|truncatewords:30|linebreaks }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
